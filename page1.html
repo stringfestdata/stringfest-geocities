@@ -3,6 +3,36 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>George Mount's Excel Paradise | Stringfest Analytics</title>
+<!-- Stringfest Analytics | GA4 -->
+<script>
+(function(){
+  'use strict';
+  if (location.hostname!=='geocities.stringfestanalytics.com'||location.protocol!=='https:')return;
+  const id='G-HYN5W1BYX5', skip='ga-disable-'+id;
+  if(navigator.globalPrivacyControl===true||navigator.doNotTrack==='1'||window[skip]||
+     document.cookie.split(';').some(c=>c.trim()===skip+'=true')){
+    window[skip]=true;
+    return;
+  }
+  const view=location.origin+(location.pathname==='/index.html'?'/':location.pathname);
+  let source='';
+  try{const ref=new URL(document.referrer);if(/^https?:$/.test(ref.protocol))source=ref.origin+(ref.origin===location.origin?ref.pathname:'/')}catch{}
+  window.dataLayer=window.dataLayer||[];
+  function gtag(){window.dataLayer.push(arguments)}
+  window.gtag=gtag;
+  gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+  gtag('js',new Date());
+  gtag('config',id,{
+    cookie_domain:'auto',allow_google_signals:false,allow_ad_personalization_signals:false,
+    send_page_view:true,page_location:view,page_referrer:source,page_title:document.title
+  });
+  const tag=document.createElement('script');
+  tag.async=true;tag.referrerPolicy='origin';
+  tag.src='https://www.googletagmanager.com/gtag/js?id='+id;
+  document.head.appendChild(tag);
+})();
+</script>
+
 <meta name="description" content="Find a Stringfest Analytics workshop, read George Mount's latest Excel tutorials or get practice files for his books.">
 <style>*{box-sizing:border-box}
 body{background-color:#e8e0cc;background-image:linear-gradient(to right,#b4aa962f 1px,transparent 1px),linear-gradient(to bottom,#b4aa962f 1px,transparent 1px);background-size:22px 18px;font:17px/1.3 'Times New Roman',serif;color:#221d2d;margin:0;text-align:center}

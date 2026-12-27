@@ -5,9 +5,39 @@
 <meta name="description" content="Find upcoming Stringfest Analytics classes and demos.">
 <meta name="robots" content="noindex,follow">
 <title>Events | Excel Paradise | Stringfest Analytics</title>
+<!-- Stringfest Analytics | GA4 -->
+<script>
+(function(){
+  'use strict';
+  if (location.hostname!=='geocities.stringfestanalytics.com'||location.protocol!=='https:')return;
+  const id='G-HYN5W1BYX5', skip='ga-disable-'+id;
+  if(navigator.globalPrivacyControl===true||navigator.doNotTrack==='1'||window[skip]||
+     document.cookie.split(';').some(c=>c.trim()===skip+'=true')){
+    window[skip]=true;
+    return;
+  }
+  const view=location.origin+(location.pathname==='/index.html'?'/':location.pathname);
+  let source='';
+  try{const ref=new URL(document.referrer);if(/^https?:$/.test(ref.protocol))source=ref.origin+(ref.origin===location.origin?ref.pathname:'/')}catch{}
+  window.dataLayer=window.dataLayer||[];
+  function gtag(){window.dataLayer.push(arguments)}
+  window.gtag=gtag;
+  gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+  gtag('js',new Date());
+  gtag('config',id,{
+    cookie_domain:'auto',allow_google_signals:false,allow_ad_personalization_signals:false,
+    send_page_view:true,page_location:view,page_referrer:source,page_title:document.title
+  });
+  const tag=document.createElement('script');
+  tag.async=true;tag.referrerPolicy='origin';
+  tag.src='https://www.googletagmanager.com/gtag/js?id='+id;
+  document.head.appendChild(tag);
+})();
+</script>
+
 <link rel="canonical" href="https://stringfestanalytics.com/events/">
 <link rel="stylesheet" href="paradise.css">
-<script defer src="paradise.js"></script><script defer src="schedule.js"></script>
+<script defer src="paradise.js"></script><script defer src="schedule.js?v=20261227b"></script>
 <link href="period.css" rel="stylesheet">
 </head><body class="events">
 <header>
