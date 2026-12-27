@@ -45,7 +45,7 @@
     }
     list.replaceChildren(frag);
     more.hidden=limit>=selected.length;
-    more.textContent='Show more dates ('+(selected.length-limit)+')';
+    more.textContent=more.hidden?'Show more dates':'Show more dates ('+(selected.length-limit)+')';
     get('filters').hidden=!dates.length;
     get('filters').querySelector('label').hidden=options.length<=1;
   }
@@ -72,19 +72,38 @@
         if(isListing(url)&&!map.has(idOf(url)))map.set(idOf(url),{date,title,url,deadline:date});
       }
     } catch { /* The full event cards still work if the short listing changes. */ }
-    return map.size?prepare([...map.values()]):null;
+    return map.size||tpl.content.querySelector('.sf-event-list')||/rows\s*=\s*\[\s*\]/.test(html)?prepare([...map.values()]):null;
+  }
+  const sync=get('sync'),button=get('refresh');
+  let busy=false,live=false,last=0;
+  const saved=JSON.parse(get('upcoming').textContent);
+  function fallback() {
+    if(!live)dates=prepare(saved);
+    sync.textContent=live?'Refresh unavailable. Showing the last calendar check.':'Showing saved dates. Check the full schedule for changes.';
   }
   async function update() {
-    dates=prepare(dates);paint();
-    if(location.protocol!=='https:')return;
+    if(busy)return;
+    busy=true;button.disabled=true;last=Date.now();
+    sync.textContent='Checking Stringfest...';
     try {
-      const r=await fetch('https://stringfestanalytics.com/wp-json/wp/v2/pages/16609?_fields=content.rendered',{credentials:'omit',signal:AbortSignal.timeout(8000)});
-      if(!r.ok)return;
+      const r=await fetch('https://stringfestanalytics.com/wp-json/wp/v2/pages/16609?_fields=content.rendered',{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(12000)});
+      if(!r.ok)throw Error();
       const fresh=upcoming((await r.json()).content.rendered);
-      if(fresh){dates=fresh;paint()}
-    }catch{ /* Keep unexpired dates from the last verified list. */ }
+      if(!fresh)throw Error();
+      dates=fresh;live=true;last=Date.now();
+      sync.textContent='Checked Stringfest at '+new Date(last).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZoneName:'short'})+'.';
+    }catch{fallback()}
+    finally{
+      busy=false;button.disabled=false;
+      dates=prepare(dates);paint();
+    }
   }
+  button.hidden=false;button.onclick=update;
   update();
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)update()});
-  setInterval(()=>{const active=prepare(dates);if(active.length!==dates.length){dates=active;paint()}},60000);
+  window.addEventListener('pageshow',e=>{if(e.persisted)update()});
+  setInterval(()=>{
+    const active=prepare(dates);if(active.length!==dates.length){dates=active;paint()}
+    if(!document.hidden&&Date.now()-last>=15*60000)update();
+  },60000);
 })();

@@ -65,7 +65,36 @@ nav{font-size:14px;gap:7px 13px}
 nav .gif{display:none}
 .marquee-wrap{font-size:14px}
 h1{text-shadow:1px 1px #ffeb78,2px 2px #362750}
-}</style><link href="period.css" rel="stylesheet">
+}#guestbook [hidden]{display:none!important}
+#guestbook>summary{font-size:20px;max-width:100%}
+#guestbook>summary svg{vertical-align:middle;margin-right:4px}
+#guestbook:not(.unread) .flag{transform-origin:12px 19px;transform:rotate(90deg)}
+.letter{animation:maildrop 2.8s steps(5) infinite}
+@keyframes maildrop{0%,85%,100%{transform:translate(-7px,0)}34%,63%{transform:translate(1px,0)}}
+#newMail{display:inline-block;color:#bc0018;background:#ffff87;font:bold italic 15px Arial;padding:2px 5px}
+#guestbook[open]{width:min(100%,560px);margin:0 auto 13px}
+.bookcontent{border:4px ridge #eee2be;background:#fffce6;padding:6px;margin:8px auto;text-align:center;font-weight:normal}
+.bookcontent h2{margin:0 auto 10px;color:#fff}
+#sign{background:#f3eddc;margin:10px 0 0}
+#sign fieldset{padding:0;margin:0;border:none;min-width:0}
+#sign label{font-weight:bold;color:#15155a}
+#sign input,#sign textarea{padding:7px;font-size:16px;max-width:100%}
+#sign .consent,#guide,#privacy,#bookStatus,#privateBook p{font:14px/1.4 Arial,sans-serif;color:#302b43}
+#sign .consent{margin:10px 0 12px}
+#sign #consent{display:inline-block;width:auto;vertical-align:middle;margin:0 5px 2px 0}
+#privacy{margin:0}
+#privacy:not(:empty){margin-top:10px;font-weight:bold}
+#sign button{background:#0000c4;color:white;font:bold 18px 'Times New Roman';border:3px outset #6969a4}
+#sign button:disabled{background:#5f5e6b;cursor:wait}
+.pager{margin:8px auto}
+.entry{font:17px/1.35 'Times New Roman';white-space:pre-wrap;background:white}
+.entry b{color:#ae111b}
+.entry time{color:#45425a;margin-left:10px;font:13px Arial,sans-serif}
+#privateBook{margin:12px 0 3px;max-width:100%}
+#privateBook summary{max-width:100%;font-size:15px}
+@media(max-width:470px){#guestbook{display:block;margin:10px auto}#guestbook>summary{font-size:17px}.bookcontent{padding:4px}#sign{padding:8px}}
+
+</style><link href="period.css" rel="stylesheet">
 </head>
 <body class="home">
 <header>
@@ -76,11 +105,11 @@ h1{text-shadow:1px 1px #ffeb78,2px 2px #362750}
 <img class="gif" src="data:image/gif;base64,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" width="80" alt="">
 </div>
 </header>
-<div class="marquee-wrap"><div class="marquee-inner" id="ticker"><span>★ WELCOME TO EXCEL PARADISE &nbsp; ★ &nbsp; EXCEL, POWER QUERY, PYTHON &amp; AI TRAINING &nbsp; ★ &nbsp; CLEVELAND, OHIO &nbsp; </span></div></div>
+<div class="marquee-wrap"><div class="marquee-inner" id="ticker"><span>★ WELCOME TO EXCEL PARADISE &nbsp; ★ &nbsp; WHAT’S NEW ON THE WEBLOG? &nbsp; ★ &nbsp; SURF THE ARCHIVES &nbsp; ★ &nbsp; SIGN MY GUESTBOOK &nbsp; ★ &nbsp; CLEVELAND, OHIO &nbsp; </span></div></div>
 <div class="flame" aria-hidden="true"></div>
 <nav aria-label="Stringfest Analytics">
 <a href="about.html">About George</a>
-<a href="events.html">Events</a>
+<a href="events.html">Live events</a>
 <a href="speaking.html">Speaking</a>
 <a href="contact.html"><img class="gif" width="25" src="data:image/gif;base64,R0lGODlhIAAgAIIAAP/97u/duzZ94BESNP8A9wAAAAAAAAAAACH/C05FVFNDQVBFMi4wAwEAAAAh+QQJFAD/ACwAAAAAIAAgAAAIrgD/CRxIsKDBgwgTKlzIsKHDhxAjSpxIsaLFixgzatyIcIDHjyBDihxJ0GOAkyhTqlyJ0mNJAANYylzpEeZLmDFnyhwAoOeAmz510uzpE2hQoQFqErU5kOdSmEKdPv3Z9OlRllKnGl1qUuUAAVaLVg0LNmdSp2CtUhWYtaeAtFDbwiW69p9ctWS1jnUbti+AuXXRzvX79K1Ytn8JK04cePBisoFHSp78kaPlywsDAgAh+QQJFAD/ACwCAAMAHAAZAIL//e7v3bs2feDSITIREjT/APcAAAAAAAAIqQD/CRxIcCCBgggTJiRAIABDhRAJMgxAkeLDiAYZatzIkaNCAgBCihxJUuTBhSVTDlg5AMDJggwBCJhJs6YAACxbXhQ4EWRKkjldOjzI8SdQli6LhgRp02ZKn0lNGjUKNebSqT+rVsX61ORWriS1eu1IVmlUozNF3qQKteTakWmftoWLVq7btz/xLp2rt+5IqyH7TsVrNS5YtWtjCj4sM+lixjLLSp7MMCAAIfkECRQA/wAsAgACABwAGQCC//3u7927Nn3g0iEyERI0/wD3AAAAAAAACKkA/wkcSHAggYIIEyYkQCAAQ4UQCTIMQJHiw4gGGWrcyJGjQgIAQoocSVLkwYUlUw5YOQDAyYIMAQiYSbOmAAAsW14UOBFkSpI5XTo8yPEnUJYui4YEadNmSp9JTRo1CjXm0qk/q1bF+tTkVq4ktXrtSFZpVKMzRd6kCrXk2pFpn7aFi1au27c/8S6dq7fuSKsh+07FazUuWLVrYwo+LDPpYsYyy0qezDAgACH5BAkUAP8ALAIAAwAcABkAgv/97u/duzZ94NIhMhESNP8A9wAAAAAAAAipAP8JHEhwIIGCCBMmJEAgAEOFEAkyDECR4sOIBhlq3MiRo0ICAEKKHElS5MGFJVMOWDkAwMmCDAEImEmzpgAALFteFDgRZEqSOV06PMjxJ1CWLouGBGnTZkqfSU0aNQo15tKpP6tWxfrU5FauJLV67UhWaVSjM0XepAq15NqRaZ+2hYtWrtu3P/Eunau37kirIftOxWs1Lli1a2MKPiwz6WLGMstKnswwIAAh+QQJKAD/ACwCAAwAHAARAIL//e7v3bs2feAREjT/APcAAAAAAAAAAAAIewAHCBxIsKDBgwIDKFzIsKHDhQMBDHhI0aFAiQMAYKxYMaPGixolcrQYEmNJkSMDgAy5kuVIjydbuqQIM2bNkgkbDhBwkuXNkDwnKgTJs6dMAAKKiryp1OfJph97IrVZEqrUqjg9Jr3KFWnRi1a79gy6U6xZpAjTqhUYEAA7" alt="">Contact</a>
 <button id="pause" type="button">Pause motion</button>
@@ -103,8 +132,8 @@ h1{text-shadow:1px 1px #ffeb78,2px 2px #362750}
 <form id="search" class="row" action="https://stringfestanalytics.com/" method="get" role="search">
 <input type="search" id="q" name="s" required placeholder="Search Stringfest" aria-label="Search Stringfest"><button>Search</button>
 </form>
-<div class="small"><a href="https://stringfestanalytics.com/blog/">All articles</a> &nbsp;•&nbsp; <a href="https://stringfestanalytics.com/feed/">RSS</a></div>
-<strong><a href="https://stringfestanalytics.com/#sfa-excel-book">Free e-book and practice files</a></strong><br>100 Modern Excel Tips
+<div class="small"><a href="https://stringfestanalytics.com/blog/">Surf the archives</a> &nbsp;•&nbsp; <a href="https://stringfestanalytics.com/feed/">RSS</a></div>
+<strong><a href="https://stringfestanalytics.com/#sfa-excel-book">Free download! E-book and practice files</a></strong><br>100 Modern Excel Tips
 </section>
 <section id="books">
 <h2><img class="gif" src="data:image/gif;base64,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" width="28" alt="">My books</h2>
@@ -117,11 +146,40 @@ h1{text-shadow:1px 1px #ffeb78,2px 2px #362750}
 </main>
 <div class="redrule" aria-hidden="true"></div>
 <footer>
-<details id="guestbook"><summary>Sign my guestbook</summary>
-<form id="sign" method="post"><label>Screen name<input autocomplete="off" name="alias" maxlength="32" required></label><label>Message<textarea name="note" rows="3" maxlength="240" required></textarea></label>
-<small id="privacy" role="status">Entries stay in this browser. Nothing gets posted online.</small>
-<button type="submit" disabled>Sign the guestbook</button></form>
-<div id="entries" aria-live="polite"></div></details>
+<details id="guestbook">
+<summary><svg aria-hidden="true" width="45" height="40" viewBox="0 0 44 40" shape-rendering="crispEdges">
+<path d="M20 24h5v16h-5z" fill="#955625" stroke="#11122a" stroke-width="2"/>
+<path d="M3 14l4-5h24l6 4v15H3z" fill="#3867bb" stroke="#101343" stroke-width="2"/>
+<path d="M5 15l3-4h12l-4 4z" fill="#98eaff"/>
+<path d="M22 15l4-6h6l5 6v13H22z" fill="#15165c" stroke="#111230" stroke-width="2"/>
+<g class="letter"><path d="M23 17h19v12H23z" fill="#fffdd4" stroke="#111239" stroke-width="2"/><path d="M23 17l10 8 9-8" fill="none" stroke="#ad2639" stroke-width="2"/></g>
+<path class="flag" d="M11 20V2h10v6h-7v12z" fill="#df1b2d" stroke="#630718"/>
+</svg>View &amp; sign my guestbook <span id="newMail" hidden>NEW!</span></summary>
+<div class="bookcontent">
+<h2>Greetings from cyberspace</h2>
+<div id="entries"></div>
+<div id="bookStatus" role="status">Checking the mailbox...</div>
+<div class="pager"><button id="newer" type="button" hidden>« Newer</button> <button id="reloadBook" type="button">Check mail</button> <button id="older" type="button" hidden>Older »</button></div>
+<form id="sign" method="post" action="https://stringfestanalytics.com/wp-json/stringfest-paradise/v1/guestbook">
+<fieldset id="write" disabled>
+<label for="alias">Screen name</label>
+<input id="alias" name="name" autocomplete="off" maxlength="32" required>
+<label for="note">Message</label>
+<textarea id="note" name="note" rows="4" maxlength="240" aria-describedby="guide" required></textarea>
+<small id="guide">240 characters max. Please leave out links and contact details.</small>
+<div hidden aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+<label class="consent"><input id="consent" type="checkbox" name="consent" value="yes" required> I understand my screen name and message will be public if George approves them.</label>
+<button type="submit">Sign the guestbook</button>
+</fieldset>
+<p id="privacy" role="status"></p>
+</form>
+<details id="privateBook" hidden><summary>Your old notes on this device</summary>
+<p>These stay in your browser. They won't be sent to Stringfest.</p>
+<div id="oldEntries"></div></details>
+<noscript>Turn on JavaScript to read and sign the guestbook.</noscript>
+</div>
+</details>
+
 &nbsp; ★ &nbsp; <a href="https://stringfestanalytics.com/">Stringfest Analytics</a>
 <p class="smallprint"><a href="index.html">Return to the welcome page</a></p></footer>
 <div id="trail" aria-hidden="true"></div>
@@ -153,11 +211,6 @@ window.addEventListener('pointermove',e=>{
  clearTimeout(next);next=setTimeout(()=>{for(const c of trail.children)c.style.opacity=0;points=[]},850);
 });
 document.documentElement.addEventListener('mouseleave',()=>trail.replaceChildren());
-const key='stringfest_guestbook_1';let notes=[];
-function add(pair){const entry=document.createElement('p'),author=document.createElement('b');entry.className='entry';author.textContent=pair[0];entry.append(author,document.createElement('br'),document.createTextNode(pair[1]));$('entries').prepend(entry)}
-try{const a=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(a))notes=a.filter(x=>Array.isArray(x)&&x.length===2&&x.every(y=>typeof y==='string')).slice(-8);notes.forEach(add)}catch{}
-$('sign').onsubmit=e=>{e.preventDefault();const f=new FormData(e.currentTarget);const note=[f.get('alias').trim(),f.get('note').trim()];if(!note.every(Boolean)){$('privacy').textContent='Please enter a screen name and message.';return}notes.push(note);notes=notes.slice(-8);add(note);if($('entries').children.length>8)$('entries').lastElementChild.remove();e.currentTarget.reset();try{localStorage.setItem(key,JSON.stringify(notes));$('privacy').textContent='Saved in this browser only. Thanks for stopping by!'}catch{$('privacy').textContent='Signed for this visit only. Nothing was sent.'}};
-
 $('course').onsubmit=e=>{e.preventDefault();location.assign($('pick').value)};
 $('search').onsubmit=e=>{if(!$('q').value.trim()){e.preventDefault();$('q').focus()}};
 const site="https://stringfestanalytics.com";
@@ -179,6 +232,7 @@ async function recent(){
 }
 if(location.protocol==='https:')recent();
 
-$('sign').querySelector('button').disabled=false;
+
 </script>
+<script src="guestbook.js"></script>
 </body></html>
